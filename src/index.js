@@ -8,3 +8,11 @@ export function capitalize(text) {
 export function squish(text) {
   return String(text).replace(/\s+/g, " ").trim();
 }
+
+/** Lowercase text, collapse runs of non-letters/digits into "-", and trim "-" from both ends. */
+export function slugify(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+}
